@@ -1,0 +1,15 @@
+[Unit]
+Description=Chandramukhi startup picture
+DefaultDependencies=no
+After=systemd-remount-fs.service systemd-udevd.service
+Conflicts=shutdown.target
+Before=shutdown.target
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/lib/chandramukhi/startup_screen.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=sysinit.target

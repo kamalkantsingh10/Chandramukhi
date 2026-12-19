@@ -1,0 +1,18 @@
+[Unit]
+Description=Chandramukhi sound: crossover, volume and tone
+After=sound.target
+Requires=sound.target
+
+[Service]
+# GPIO22 low mutes the amplifier. Its driver unmutes it when CamillaDSP opens it, and we mute it
+# again when CamillaDSP stops, so nothing is heard unless the crossover is running.
+ExecStartPre=+/usr/bin/pinctrl set 22 op dl
+ExecStart=/usr/local/bin/camilladsp -a 127.0.0.1 -p 1234 --gain=-40 -l info /etc/chandramukhi/camilladsp.yml
+ExecStopPost=+/usr/bin/pinctrl set 22 op dl
+DynamicUser=yes
+SupplementaryGroups=audio
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+secrets.env
+*.img
+
+# Editor database and personal settings
+.vscode/browse.vc.db*
+_bmad/config.user.toml

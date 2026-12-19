@@ -1,0 +1,62 @@
+# Splits the sound between the two halves of the coaxial speaker (SB16PFCR25-4-COAX).
+# Amplifier channel 0 = woofer, channel 1 = tweeter.
+devices:
+  samplerate: 48000
+  chunksize: 1024
+  enable_rate_adjust: true
+  volume_limit: 0.0
+  capture:
+    type: Alsa
+    channels: 2
+    device: "hw:Loopback,1,0"
+    format: S32_LE
+  playback:
+    type: Alsa
+    channels: 2
+    device: "hw:DigiAMP"
+    format: S32_LE
+
+mixers:
+  mono_to_both:
+    description: "Left and right together, to woofer and tweeter"
+    channels: {in: 2, out: 2}
+    mapping:
+      - dest: 0
+        sources: [{channel: 0, gain: -6}, {channel: 1, gain: -6}]
+      - dest: 1
+        sources: [{channel: 0, gain: -6}, {channel: 1, gain: -6}]
+
+filters:
+  bass:
+    type: Biquad
+    parameters: {type: Lowshelf, freq: 120, q: 0.7, gain: 0}
+  treble:
+    type: Biquad
+    parameters: {type: Highshelf, freq: 6000, q: 0.7, gain: 0}
+  # Lifts the bass a little below 30 % volume (-35 dB), up to 5 dB at the quietest.
+  quiet_bass:
+    type: Loudness
+    parameters: {fader: Main, reference_level: -35.0, high_boost: 0.0, low_boost: 5.0}
+  # Lowers everything while she speaks or listens, with a smooth change.
+  duck:
+    type: Volume
+    parameters: {fader: Aux1, ramp_time: 400}
+  woofer_crossover:
+    type: BiquadCombo
+    parameters: {type: LinkwitzRileyLowpass, freq: 3500, order: 4}
+  # Never remove: the tweeter is rated for use from 3.5 kHz. Its capacitor alone is not enough.
+  tweeter_crossover:
+    type: BiquadCombo
+    parameters: {type: LinkwitzRileyHighpass, freq: 3500, order: 4}
+  woofer_limit:
+    type: Limiter
+    parameters: {clip_limit: -1.0}
+  tweeter_limit:
+    type: Limiter
+    parameters: {clip_limit: -12.0}
+
+pipeline:
+  - {type: Mixer, name: mono_to_both}
+  - {type: Filter, channels: [0, 1], names: [duck, bass, treble]}
+  - {type: Filter, channels: [0], names: [quiet_bass, woofer_crossover, woofer_limit]}
+  - {type: Filter, channels: [1], names: [tweeter_crossover, tweeter_limit]}

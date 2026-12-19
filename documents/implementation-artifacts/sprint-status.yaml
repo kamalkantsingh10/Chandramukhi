@@ -1,0 +1,107 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 12-01-2026 12:00
+last_updated: 12-19-2026 20:43
+project: Chandramukhi
+project_key: NOKEY
+tracking_system: file-system
+story_location: documents/implementation-artifacts
+development_status:
+  epic-1: in-progress
+  1-1-raspberry-pi-5: in-progress
+  1-2-amoled-touch-screen: done
+  1-3-12-v-power: done
+  1-4-amplifier-and-speaker: done
+  1-5-bluetooth-speaker: in-progress
+  1-6-respeaker-microphone: backlog
+  1-7-fm-and-dab-receiver: done
+  1-8-first-motorized-knob: backlog
+  1-9-all-motorized-knobs: backlog
+  1-10-everything-together: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-empty-document-and-measure-the-radio: backlog
+  2-2-clean-sand-and-polish-the-cabinet: backlog
+  2-3-cut-the-screen-opening: backlog
+  2-4-grille-cloth-and-speaker-baffle: backlog
+  2-5-3d-printed-parts: backlog
+  2-6-shaft-extensions-and-knob-caps: backlog
+  2-7-inner-frame-and-layout: backlog
+  2-8-screen-speaker-and-microphone-mounted: backlog
+  2-9-power-wiring-and-safety: backlog
+  2-10-heat-and-noise-check: backlog
+  2-11-microphone-mute: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-core-service-with-state-intents-and-fakes: backlog
+  3-2-audio-volume-and-ducking-in-the-core: backlog
+  3-3-knobs-connected-to-the-core: backlog
+  3-4-my-music-library-on-the-card: backlog
+  3-5-fm-and-dab-as-a-source: backlog
+  3-6-internet-radio-playback: backlog
+  3-7-spotify-connect-playback: backlog
+  3-8-bluetooth-as-a-source: backlog
+  3-9-screen-layout-from-the-prototype: backlog
+  3-10-mode-registry-and-parameter-catalogue: backlog
+  3-11-knobs-and-screen-move-together: backlog
+  3-12-touch-gestures: backlog
+  3-13-my-music-radio-and-internet-radio-modes: backlog
+  3-14-music-mode-and-artist-dial: backlog
+  3-15-pomodoro-mode: backlog
+  3-16-settings-mode: backlog
+  3-17-remembered-values-per-mode: backlog
+  3-18-idle-state-and-burn-in-care: backlog
+  3-19-power-cut-recovery: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-wake-word: backlog
+  4-2-speech-in-from-wake-word-to-text: backlog
+  4-3-speech-out-her-voice: backlog
+  4-4-claude-agent-with-intent-tools: backlog
+  4-5-spend-guard: backlog
+  4-6-knobs-move-as-she-acts: backlog
+  4-7-one-album-suggestions-in-music: backlog
+  4-8-news-briefings-from-live-sources: backlog
+  4-9-internet-radio-suggestions: backlog
+  4-10-offline-and-failure-behaviour: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-her-living-portrait: backlog
+  5-2-her-moods: backlog
+  5-3-moving-with-the-music: backlog
+  5-4-her-wardrobe: backlog
+  5-5-personality-dials: backlog
+  5-6-her-manner-of-speaking: backlog
+  epic-5-retrospective: optional
